@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Camelot Christech — Phone Sales & Accessories</title>
+  <meta name="description" content="Camelot Christech — quality phones, accessories, and great deals. Contact us to get the latest models and unbeatable prices.">
+  <link rel="icon" href="data:,"><!-- replace with your favicon file -->
+  <style>
+    /* ====== Variables & Reset ====== */
+    :root{
+      --bg:#0f1724; /* deep navy */
+      --card:#0b1220;
+      --muted:#9aa6bb;
+      --accent1:#ff7a59; /* bold coral */
+      --accent2:#ffd166; /* bright gold */
+      --glass: rgba(255,255,255,0.04);
+      --radius:14px;
+      --max:1100px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{margin:0;background:linear-gradient(180deg,#071025 0%,#081427 60%);color:#e6eef8;-webkit-font-smoothing:antialiased}
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+
+    /* ====== Layout ====== */
+    .container{max-width:var(--max);margin:0 auto;padding:28px}
+    header{display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,var(--accent1),var(--accent2));display:flex;align-items:center;justify-content:center;font-weight:700;color:#071427}
+    .nav{display:flex;gap:18px;align-items:center}
+    .btn{background:linear-gradient(90deg,var(--accent1),var(--accent2));color:#071427;padding:10px 16px;border-radius:10px;font-weight:600;border:none;cursor:pointer}
+    .ghost{background:transparent;padding:8px 12px;border-radius:10px;border:1px solid rgba(255,255,255,0.06)}
+
+    /* ====== Hero ====== */
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:32px;align-items:center;padding:48px 0}
+    .hero-left h1{font-size:40px;line-height:1.03;margin-bottom:12px}
+    .sub{color:var(--muted);margin-bottom:20px}
+
+    .search{display:flex;gap:8px;background:var(--card);padding:10px;border-radius:12px;align-items:center}
+    .search input{flex:1;background:transparent;border:0;color:inherit;outline:none;padding:8px}
+
+    .hero-right{background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));padding:20px;border-radius:18px;box-shadow:0 8px 30px rgba(2,6,23,0.6)}
+    .featured{display:flex;gap:12px;align-items:center}
+
+    /* ====== Products / Services ====== */
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:24px}
+    .card{background:var(--card);padding:18px;border-radius:14px}
+    .price{font-weight:700;color:var(--accent2);margin-top:8px}
+
+    /* ====== About & CTA ====== */
+    .two{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:36px;align-items:center}
+    .cta{background:linear-gradient(90deg, rgba(255,122,89,0.08), rgba(255,209,102,0.04));padding:24px;border-radius:12px}
+
+    /* ====== Testimonials + Footer ====== */
+    .test{display:flex;gap:12px;overflow:auto;padding-bottom:6px}
+    footer{border-top:1px solid rgba(255,255,255,0.03);padding:28px 0;margin-top:36px;color:var(--muted)}
+
+    /* ====== Responsive ====== */
+    @media (max-width:980px){.hero{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}}
+    @media (max-width:640px){.grid{grid-template-columns:1fr}.nav{display:none}.container{padding:18px}.hero-left h1{font-size:28px}.logo{width:46px;height:46px}}
+
+    /* Small helpers */
+    .muted{color:var(--muted)}
+    .pill{display:inline-block;padding:6px 10px;border-radius:999px;background:var(--glass);font-weight:600}
+
+    /* Simple modal */
+    .modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(2,6,23,0.5);z-index:40}
+    .modal.active{display:flex}
+    .modal-card{width:480px;max-width:92%;background:#071427;padding:18px;border-radius:12px}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">CC</div>
+        <div>
+          <div style="font-weight:700">Camelot Christech</div>
+          <div class="muted" style="font-size:13px">Phones · Accessories · Great prices</div>
+        </div>
+      </div>
+      <nav class="nav">
+        <a class="muted" href="#products">Products</a>
+        <a class="muted" href="#services">Services</a>
+        <a class="muted" href="#contact">Contact</a>
+        <button class="btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Get in Touch</button>
+      </nav>
+      <div class="nav mobile-controls">
+        <button class="ghost" id="menuBtn">Menu</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-left">
+          <div class="pill">Trusted • Lagos</div>
+          <h1>Premium phones & accessories — unbeatable deals</h1>
+          <p class="sub">Camelot Christech supplies latest smartphones, quality accessories and friendly after-sales support. Browse deals, compare models, and order for pickup or delivery.</p>
+
+          <div class="search" role="search" aria-label="search products">
+            <input placeholder="Search phones, chargers, cases... (example: iPhone 15)" id="searchInput">
+            <button class="btn" onclick="searchProducts()">Search</button>
+          </div>
+
+          <div class="two">
+            <div class="card" style="margin-top:18px">
+              <h3>Why choose us?</h3>
+              <ul class="muted" style="margin-top:8px;line-height:1.6">
+                <li>Genuine products & tested accessories</li>
+                <li>Flexible payment & fast pickup/delivery</li>
+                <li>Local warranty & after-sales support</li>
+              </ul>
+            </div>
+            <div class="cta">
+              <h3 style="margin:0 0 8px 0">Special Offer</h3>
+              <p class="muted" style="margin-bottom:12px">Get 10% off your first order — use code <strong>WELCOME10</strong> at checkout or mention it in-store.</p>
+              <button class="btn" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">Shop Now</button>
+            </div>
+          </div>
+        </div>
+
+        <aside class="hero-right">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+            <div class="muted">Featured</div>
+            <div class="pill">Hot</div>
+          </div>
+          <div class="featured">
+            <img src="https://via.placeholder.com/160x300?text=Phone" alt="Featured phone" style="border-radius:12px;box-shadow:0 12px 40px rgba(0,0,0,0.6)">
+            <div style="flex:1">
+              <h3 style="margin:0">Model X Pro</h3>
+              <div class="muted" style="font-size:14px;margin-top:6px">128GB · Dual-sim · 48MP</div>
+              <div class="price">₦420,000</div>
+              <div style="display:flex;gap:8px;margin-top:12px">
+                <button class="btn" onclick="openModal('Model X Pro','₦420,000','https://via.placeholder.com/360x640?text=Model+X+Pro')">View</button>
+                <a href="tel:+234800000000" class="ghost" style="display:inline-flex;align-items:center">Call to Order</a>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <!-- ====== Products ====== -->
+      <section id="products">
+        <h2 style="margin-top:8px">Popular products</h2>
+        <p class="muted">Top sellers — updated regularly</p>
+        <div class="grid" style="margin-bottom:8px;margin-top:12px">
+          <!-- Product card (repeatable) -->
+          <div class="card">
+            <img src="https://via.placeholder.com/420x300?text=iPhone+Style" alt="Product image" style="border-radius:10px">
+            <h4 style="margin-top:10px">Phone A1</h4>
+            <div class="muted" style="font-size:13px">64GB · 8GB RAM</div>
+            <div class="price">₦220,000</div>
+            <div style="margin-top:10px;display:flex;gap:8px">
+              <button class="btn" onclick="openModal('Phone A1','₦220,000','https://via.placeholder.com/360x640?text=Phone+A1')">Details</button>
+              <a class="ghost" href="mailto:orders@camelotchristech.com?subject=Order%20Phone%20A1">Order</a>
+            </div>
+          </div>
+
+          <div class="card">
+            <img src="https://via.placeholder.com/420x300?text=Android+Flagship" alt="Product image" style="border-radius:10px">
+            <h4 style="margin-top:10px">Phone B Pro</h4>
+            <div class="muted" style="font-size:13px">256GB · 12GB RAM</div>
+            <div class="price">₦480,000</div>
+            <div style="margin-top:10px;display:flex;gap:8px">
+              <button class="btn" onclick="openModal('Phone B Pro','₦480,000','https://via.placeholder.com/360x640?text=Phone+B+Pro')">Details</button>
+              <a class="ghost" href="mailto:orders@camelotchristech.com?subject=Order%20Phone%20B%20Pro">Order</a>
+            </div>
+          </div>
+
+          <div class="card">
+            <img src="https://via.placeholder.com/420x300?text=Accessories" alt="Accessory image" style="border-radius:10px">
+            <h4 style="margin-top:10px">Accessories Pack</h4>
+            <div class="muted" style="font-size:13px">Charger, Case, Earphones</div>
+            <div class="price">₦8,500</div>
+            <div style="margin-top:10px;display:flex;gap:8px">
+              <button class="btn" onclick="openModal('Accessories Pack','₦8,500','https://via.placeholder.com/360x640?text=Accessories')">Details</button>
+              <a class="ghost" href="mailto:orders@camelotchristech.com?subject=Order%20Accessories%20Pack">Order</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====== Services ====== -->
+      <section id="services" style="margin-top:18px">
+        <h2>Services</h2>
+        <p class="muted">What we offer</p>
+        <div class="grid" style="margin-top:12px;grid-template-columns:repeat(3,1fr)">
+          <div class="card">
+            <h4>Device Testing & Warranty</h4>
+            <p class="muted" style="margin-top:8px">All devices tested before sale. Local warranty available.</p>
+          </div>
+          <div class="card">
+            <h4>Repair & Diagnostics</h4>
+            <p class="muted" style="margin-top:8px">Screen replacements, battery, software fixes — quick turnaround.</p>
+          </div>
+          <div class="card">
+            <h4>Trade-in & Upgrade</h4>
+            <p class="muted" style="margin-top:8px">Trade in your old phone for discount on new models.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====== Testimonials ====== -->
+      <section style="margin-top:22px">
+        <h2>What customers say</h2>
+        <div class="test" style="margin-top:10px">
+          <div class="card" style="min-width:260px">
+            <strong>Mary N.</strong>
+            <p class="muted" style="margin-top:8px">Great prices and friendly staff. My phone was ready in 2 days.</p>
+          </div>
+          <div class="card" style="min-width:260px">
+            <strong>Daniel O.</strong>
+            <p class="muted" style="margin-top:8px">Fast delivery and genuine accessories. Recommended!</p>
+          </div>
+          <div class="card" style="min-width:260px">
+            <strong>Chinelo A.</strong>
+            <p class="muted" style="margin-top:8px">Helpful after-sales service and honest pricing.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====== Contact ====== -->
+      <section id="contact" style="margin-top:26px">
+        <h2>Contact & Location</h2>
+        <div style="display:grid;grid-template-columns:1fr 360px;gap:18px;margin-top:12px;align-items:start">
+          <div>
+            <p class="muted">Visit our store or reach out. We respond quickly to phone calls and WhatsApp messages.</p>
+            <ul class="muted" style="line-height:1.7;margin-top:12px">
+              <li><strong>Phone:</strong> <a href="tel:+234800000000">+234 800 000 000</a></li>
+              <li><strong>Email:</strong> <a href="mailto:info@camelotchristech.com">info@camelotchristech.com</a></li>
+              <li><strong>Address:</strong> 12 Victoria Island, Lagos (example)</li>
+            </ul>
+
+            <form onsubmit="event.preventDefault(); alert('Thanks! We will contact you soon.')" style="margin-top:14px;background:var(--card);padding:14px;border-radius:10px;max-width:520px">
+              <label class="muted">Your name</label>
+              <input required placeholder="Full name" style="width:100%;padding:10px;margin-top:6px;border-radius:8px;border:0;background:rgba(255,255,255,0.02);color:inherit">
+              <label class="muted" style="margin-top:8px;display:block">Message</label>
+              <textarea required placeholder="How can we help?" style="width:100%;padding:10px;margin-top:6px;border-radius:8px;border:0;background:rgba(255,255,255,0.02);color:inherit;min-height:100px"></textarea>
+              <div style="margin-top:10px;display:flex;gap:8px">
+                <button class="btn" type="submit">Send message</button>
+                <a class="ghost" href="https://wa.me/234800000000" target="_blank">WhatsApp</a>
+              </div>
+            </form>
+          </div>
+
+          <aside style="background:var(--card);padding:12px;border-radius:12px">
+            <h4 style="margin-top:0">Opening hours</h4>
+            <p class="muted" style="margin-top:6px">Mon–Sat: 9:00 AM — 7:00 PM<br>Sun: Closed</p>
+            <div style="margin-top:10px">
+              <iframe src="https://maps.google.com/maps?q=lagos%20island&t=&z=13&ie=UTF8&iwloc=&output=embed" style="width:100%;height:160px;border:0;border-radius:8px"></iframe>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+    </main>
+
+    <footer>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+        <div>
+          <strong>Camelot Christech</strong>
+          <div class="muted" style="font-size:13px">Phones · Accessories · Repairs</div>
+        </div>
+        <div class="muted">© " + new Date().getFullYear() + " Camelot Christech — All rights reserved</div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Modal (product quick view) -->
+  <div id="modal" class="modal" role="dialog" aria-hidden="true">
+    <div class="modal-card" id="modalCard">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <strong id="modalTitle">Product</strong>
+        <button onclick="closeModal()" class="ghost">Close</button>
+      </div>
+      <div id="modalBody" style="margin-top:12px"></div>
+    </div>
+  </div>
+
+  <script>
+    // Small interactive behaviors
+    function openModal(name, price, image){
+      const modal = document.getElementById('modal');
+      document.getElementById('modalTitle').innerText = name + ' — ' + price;
+      document.getElementById('modalBody').innerHTML = '<img src="'+image+'" alt="'+name+'" style="width:140px;float:left;margin-right:12px;border-radius:8px">'<
+        +'div style="overflow:hidden"><p class="muted">Quick specs and offers</p><p style="font-weight:700;margin-top:6px">'+price+'</p><div style="margin-top:10px"><a class="btn" href="mailto:orders@camelotchristech.com?subject=Order%20'+encodeURIComponent(name)+'">Order via Email</a> <a class="ghost" href="tel:+234800000000">Call</a></div></div>';
+      modal.classList.add('active');
+      modal.setAttribute('aria-hidden','false');
+    }
+    function closeModal(){
+      const modal = document.getElementById('modal');
+      modal.classList.remove('active');
+      modal.setAttribute('aria-hidden','true');
+    }
+
+    // Basic product search (client-side stub)
+    function searchProducts(){
+      const q = document.getElementById('searchInput').value.trim();
+      if(!q) return alert('Try searching for a model or accessory.');
+      alert('Searching for "'+q+'" — this demo page uses client-side placeholder search.');
+    }
+
+    // Mobile menu (simple)
+    document.getElementById('menuBtn').addEventListener('click', function(){
+      const nav = document.querySelector('header .nav');
+      if(nav.style.display==='flex'){nav.style.display='none'}else{nav.style.display='flex'}
+    });
+
+    // Close modal on outside click
+    document.getElementById('modal').addEventListener('click', function(e){ if(e.target===this) closeModal(); });
+  </script>
+</body>
+</html>
